@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <title>Oppdragsregistrering - Verdalskrana</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f6f9;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #003366;
+        }
+        img.logo {
+            display: block;
+            margin: 0 auto 20px auto;
+            max-width: 200px;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            margin-top: 15px;
+            padding: 10px 15px;
+            background-color: #003366;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #e6f0ff;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img src="logo.jpg" alt="Verdalskrana Logo" class="logo">
+        <h1>Oppdragsregistrering</h1>
+        <form method="POST">
+            <label for="kunde">Kunde</label>
+            <input type="text" name="kunde" required>
+
+            <label for="adresse">Adresse</label>
+            <input type="text" name="adresse" required>
+
+            <label for="dato">Dato</label>
+            <input type="date" name="dato" required>
+
+            <label for="starttid">Starttidspunkt</label>
+            <input type="time" name="starttid" required>
+
+            <label for="sluttid">Sluttidspunkt</label>
+            <input type="time" name="sluttid" required>
+
+            <label for="utførende">Utførende</label>
+            <input type="text" name="utførende" required>
+
+            <label for="utstyr">Utstyr</label>
+            <input type="text" name="utstyr">
+
+            <label for="beskrivelse">Beskrivelse</label>
+            <textarea name="beskrivelse" rows="4"></textarea>
+
+            <button type="submit">Registrer oppdrag</button>
+        </form>
+
+        {% if oppdrag %}
+        <h2>Registrerte oppdrag</h2>
+        <table>
+            <tr>
+                <th>Kunde</th>
+                <th>Adresse</th>
+                <th>Dato</th>
+                <th>Start</th>
+                <th>Slutt</th>
+                <th>Utførende</th>
+                <th>Utstyr</th>
+                <th>Beskrivelse</th>
+            </tr>
+            {% for o in oppdrag %}
+            <tr>
+                <td>{{ o.kunde }}</td>
+                <td>{{ o.adresse }}</td>
+                <td>{{ o.dato }}</td>
+                <td>{{ o.starttid }}</td>
+                <td>{{ o.sluttid }}</td>
+                <td>{{ o.utførende }}</td>
+                <td>{{ o.utstyr }}</td>
+                <td>{{ o.beskrivelse }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        <form action="/export">
+            <button type="submit">Eksporter til Excel</button>
+        </form>
+        {% endif %}
+    </div>
+</body>
+</html>
